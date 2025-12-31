@@ -48,6 +48,14 @@ public class JobLabel {
             labelNameArray = Arrays.copyOf(labelNameArray, labelNameArray.length + 1);
             labelNameArray[labelNameArray.length - 1] = buildParam.trim();
         }
+        
+        // 如果配置了错误关键字，添加 error_type 标签
+        String[] errorKeywords = PrometheusConfiguration.get().getErrorConsoleKeywordsAsArray();
+        if (errorKeywords.length > 0) {
+            labelNameArray = Arrays.copyOf(labelNameArray, labelNameArray.length + 1);
+            labelNameArray[labelNameArray.length - 1] = "error_type";
+        }
+        
         return labelNameArray;
     }
 
@@ -99,6 +107,15 @@ public class JobLabel {
             }
             labelValueArray[labelValueArray.length - 1] = paramValue;
         }
+        
+        // 如果配置了错误关键字，添加 error_type 值
+        String[] errorKeywords = PrometheusConfiguration.get().getErrorConsoleKeywordsAsArray();
+        if (errorKeywords.length > 0) {
+            labelValueArray = Arrays.copyOf(labelValueArray, labelValueArray.length + 1);
+            // error_type 的值将在 BuildDurationSummary 中设置
+            labelValueArray[labelValueArray.length - 1] = UNDEFINED;
+        }
+        
         return labelValueArray;
     }
 }

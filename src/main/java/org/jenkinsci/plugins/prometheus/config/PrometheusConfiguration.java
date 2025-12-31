@@ -59,6 +59,7 @@ public class PrometheusConfiguration extends GlobalConfiguration {
     private transient boolean collectDiskUsageEnvironmentVariableSet = false;
 
     private String labeledBuildParameterNames = "";
+    private String errorConsoleKeywords = "";
 
     private boolean collectDiskUsage = true;
     private boolean collectCodeCoverage = false;
@@ -292,6 +293,19 @@ public class PrometheusConfiguration extends GlobalConfiguration {
 
     public String[] getLabeledBuildParameterNamesAsArray() {
         return parseParameterNamesFromStringSeparatedByComma(labeledBuildParameterNames);
+    }
+
+    public String getErrorConsoleKeywords() {
+        return errorConsoleKeywords;
+    }
+
+    @DataBoundSetter
+    public void setErrorConsoleKeywords(String errorConsoleKeywords) {
+        this.errorConsoleKeywords = errorConsoleKeywords;
+    }
+
+    public String[] getErrorConsoleKeywordsAsArray() {
+        return parseParameterNamesFromStringSeparatedByComma(errorConsoleKeywords);
     }
 
     public DisabledMetricConfig getDisabledMetricConfig() {
