@@ -23,6 +23,9 @@ The endpoint you've configured or the default endpoint `/prometheus/` in case yo
 end with a trailing slash when you configure the endpoint in your scraping tool. If you miss adding the trailing slash
 you'll get a 302 response with a redirection to the endpoint ending with a slash. Some tools cannot handle this well.
 
+## Installation
+For detailed installation instructions, see [Installation Guide](docs/installation.md)
+
 ## Configuring the plugin
 You can find some examples in this documentation [Configuring Plugin](docs/configuration/configuration.md)
 
