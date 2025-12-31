@@ -46,6 +46,9 @@
     <f:entry title="${%Build parameters that will be added as separate labels to metrics}" field="labeledBuildParameterNames">
       <f:textbox />
     </f:entry>
+    <f:entry title="${%ERROR console keywords}" field="errorConsoleKeywords">
+      <f:textbox />
+    </f:entry>
     <f:entry title="${%Collect disk usage}" field="collectDiskUsage">
       <j:set var="readOnlyMode" value="${instance.isCollectDiskUsageEnvironmentVariableSet()}"/>
       <f:checkbox />

@@ -1,0 +1,23 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core">
+  <div>
+    <p>
+      ERROR console 关键字列表，多个关键字用逗号分隔。
+      当构建失败（FAILURE）时，如果构建日志中包含配置的任一关键字，则该构建的指标会被写入到 
+      prometheus_jenkins_builds_duration_milliseconds_summary_count 中。
+    </p>
+    <p>
+      如果未配置关键字，所有失败的构建都会正常写入指标。
+      如果配置了关键字，只有失败且日志中包含关键字的构建才会写入指标。
+    </p>
+    <p>
+      例如：配置关键字为 "OutOfMemoryError,NullPointerException"
+      只有当构建失败且日志中包含 "OutOfMemoryError" 或 "NullPointerException" 时，才会写入指标。
+    </p>
+    <p>
+      <i>
+        注意：关键字匹配是大小写敏感的，且会检查整个日志内容。
+      </i>
+    </p>
+  </div>
+</j:jelly>
